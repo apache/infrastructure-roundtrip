@@ -1,5 +1,5 @@
-aiosmtpd~=1.2.4
-aiosmtplib~=1.1.4
-aiohttp~=3.7.3
-dnspython~=2.1.0
+aiosmtpd>=1.4
+aiosmtplib>=3.0
+aiohttp>=3.9
+dnspython>=2.4
 ezt~=1.1

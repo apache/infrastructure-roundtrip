@@ -197,12 +197,12 @@ def main():
     smtpd.start()
     print(f"Started SMTPd on port {SMTPD_PORT}")
 
-    # Start prober
-    loop = asyncio.get_event_loop()
-    loop.create_task(send_probe(data))
-
-    # Start monitor web app
+    # Start monitor web app, and the prober once its event loop is running
     webapp = aiohttp.web.Application()
+
+    async def start_prober(app):
+        app["prober"] = asyncio.create_task(send_probe(data))
+    webapp.on_startup.append(start_prober)
     webapp.add_routes([aiohttp.web.get("/simple", lambda x: simple_rt_metric(x, data))])
     webapp.add_routes([aiohttp.web.get("/detailed", lambda x: latest_rt_times(x, data))])
     aiohttp.web.run_app(webapp, host=WEBAPP_HOST, port=WEBAPP_PORT)
